@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "UserRegistered",
+  "description": "Event emitted when a new user registers",
+  "properties": {
+    "userId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique user identifier"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "User email address"
+    },
+    "username": {
+      "type": "string",
+      "description": "Username"
+    },
+    "registrationDate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Registration timestamp"
+    },
+    "profile": {
+      "type": "object",
+      "description": "User profile information",
+      "properties": {
+        "firstName": {
+          "type": "string",
+          "description": "First name"
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Last name"
+        },
+        "age": {
+          "type": "integer",
+          "description": "User age"
+        }
+      }
+    },
+    "preferences": {
+      "type": "array",
+      "description": "User preferences",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": ["userId", "email", "username", "registrationDate"]
+}
+

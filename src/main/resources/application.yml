@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: event-registry-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/eventregistry
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop  # For POC only
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+  freemarker:
+    template-loader-path: classpath:/templates/
+    charset: UTF-8
+    suffix: .ftl
+
+server:
+  port: 8080
+
+eventregistry:
+  sdk:
+    workspace: ./generated-sdks
+    default-group-id: com.eventregistry.sdk
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+

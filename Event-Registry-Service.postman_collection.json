@@ -1,0 +1,440 @@
+{
+  "info": {
+    "name": "Event Registry Service",
+    "description": "Complete API collection for Event Registry Service - Create projects, register events, manage versions, and generate SDKs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "projectId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "eventId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Projects",
+      "item": [
+        {
+          "name": "Create Project - E-Commerce",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('projectId', response.id);",
+                  "    pm.environment.set('projectId', response.id);",
+                  "    console.log('Project ID saved:', response.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"ecommerce-platform\",\n  \"groupId\": \"com.example.ecommerce\",\n  \"description\": \"E-commerce platform event management system for order processing, inventory, and customer management\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            },
+            "description": "Create a new project for e-commerce events"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Project - User Service",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"user-service\",\n  \"groupId\": \"com.example.users\",\n  \"description\": \"User authentication and profile management service\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            },
+            "description": "Create a new project for user service events"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            },
+            "description": "Retrieve all registered projects"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Project by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}"]
+            },
+            "description": "Get details of a specific project"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Events",
+      "item": [
+        {
+          "name": "Register Event - Order Created",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('eventId', response.id);",
+                  "    pm.environment.set('eventId', response.id);",
+                  "    console.log('Event ID saved:', response.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"order.created\",\n  \"exchange\": \"ecommerce.orders\",\n  \"routingKey\": \"order.created\",\n  \"fanoutEnabled\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "events"]
+            },
+            "description": "Register a new event for order creation"
+          },
+          "response": []
+        },
+        {
+          "name": "Register Event - User Registered",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"user.registered\",\n  \"exchange\": \"user.events\",\n  \"routingKey\": \"user.registered\",\n  \"fanoutEnabled\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "events"]
+            },
+            "description": "Register a new event for user registration"
+          },
+          "response": []
+        },
+        {
+          "name": "Register Event - Payment Processed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"payment.processed\",\n  \"exchange\": \"ecommerce.payments\",\n  \"routingKey\": \"payment.processed\",\n  \"fanoutEnabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "events"]
+            },
+            "description": "Register a payment event with fanout enabled"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Events by Project",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "events"]
+            },
+            "description": "Get all events for a specific project"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Event by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/events/{{eventId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events", "{{eventId}}"]
+            },
+            "description": "Get details of a specific event"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Event Versions",
+      "item": [
+        {
+          "name": "Add Event Version - Order Created v1.0.0",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"1.0.0\",\n  \"schema\": {\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"title\": \"OrderCreated\",\n    \"description\": \"Event emitted when a new order is created\",\n    \"properties\": {\n      \"orderId\": {\n        \"type\": \"string\",\n        \"description\": \"Unique order identifier\"\n      },\n      \"customerId\": {\n        \"type\": \"string\",\n        \"description\": \"Customer identifier\"\n      },\n      \"orderDate\": {\n        \"type\": \"string\",\n        \"format\": \"date-time\",\n        \"description\": \"Order creation timestamp\"\n      },\n      \"status\": {\n        \"type\": \"string\",\n        \"description\": \"Order status\",\n        \"enum\": [\"PENDING\", \"CONFIRMED\", \"PROCESSING\", \"SHIPPED\", \"DELIVERED\", \"CANCELLED\"]\n      },\n      \"totalAmount\": {\n        \"type\": \"number\",\n        \"description\": \"Total order amount\"\n      },\n      \"items\": {\n        \"type\": \"array\",\n        \"description\": \"Order items\",\n        \"items\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"productId\": {\n              \"type\": \"string\",\n              \"description\": \"Product identifier\"\n            },\n            \"quantity\": {\n              \"type\": \"integer\",\n              \"description\": \"Quantity ordered\"\n            },\n            \"price\": {\n              \"type\": \"number\",\n              \"description\": \"Unit price\"\n            }\n          }\n        }\n      },\n      \"shippingAddress\": {\n        \"type\": \"object\",\n        \"description\": \"Shipping address\",\n        \"properties\": {\n          \"street\": {\n            \"type\": \"string\"\n          },\n          \"city\": {\n            \"type\": \"string\"\n          },\n          \"state\": {\n            \"type\": \"string\"\n          },\n          \"zipCode\": {\n            \"type\": \"string\"\n          },\n          \"country\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    },\n    \"required\": [\"orderId\", \"customerId\", \"orderDate\", \"status\", \"totalAmount\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events/{{eventId}}/versions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events", "{{eventId}}", "versions"]
+            },
+            "description": "Add version 1.0.0 schema for order created event"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Event Version - User Registered v1.0.0",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"1.0.0\",\n  \"schema\": {\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"title\": \"UserRegistered\",\n    \"description\": \"Event emitted when a new user registers\",\n    \"properties\": {\n      \"userId\": {\n        \"type\": \"string\",\n        \"format\": \"uuid\",\n        \"description\": \"Unique user identifier\"\n      },\n      \"email\": {\n        \"type\": \"string\",\n        \"format\": \"email\",\n        \"description\": \"User email address\"\n      },\n      \"username\": {\n        \"type\": \"string\",\n        \"description\": \"Username\"\n      },\n      \"registrationDate\": {\n        \"type\": \"string\",\n        \"format\": \"date-time\",\n        \"description\": \"Registration timestamp\"\n      },\n      \"profile\": {\n        \"type\": \"object\",\n        \"description\": \"User profile information\",\n        \"properties\": {\n          \"firstName\": {\n            \"type\": \"string\",\n            \"description\": \"First name\"\n          },\n          \"lastName\": {\n            \"type\": \"string\",\n            \"description\": \"Last name\"\n          },\n          \"age\": {\n            \"type\": \"integer\",\n            \"description\": \"User age\"\n          }\n        }\n      },\n      \"preferences\": {\n        \"type\": \"array\",\n        \"description\": \"User preferences\",\n        \"items\": {\n          \"type\": \"string\"\n        }\n      }\n    },\n    \"required\": [\"userId\", \"email\", \"username\", \"registrationDate\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events/{{eventId}}/versions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events", "{{eventId}}", "versions"]
+            },
+            "description": "Add version 1.0.0 schema for user registered event"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Event Versions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/events/{{eventId}}/versions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events", "{{eventId}}", "versions"]
+            },
+            "description": "Get all versions for a specific event"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Specific Event Version",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/events/{{eventId}}/versions/1.0.0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events", "{{eventId}}", "versions", "1.0.0"]
+            },
+            "description": "Get a specific version of an event"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. SDK Generation",
+      "item": [
+        {
+          "name": "Generate Producer SDK",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sdkType\": \"PRODUCER\",\n  \"version\": \"1.0.0\",\n  \"eventNames\": [\"order.created\", \"payment.processed\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/generate-sdk",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "generate-sdk"]
+            },
+            "description": "Generate a producer SDK for publishing events"
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Consumer SDK",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sdkType\": \"CONSUMER\",\n  \"version\": \"1.0.0\",\n  \"eventNames\": [\"order.created\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/generate-sdk",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "generate-sdk"]
+            },
+            "description": "Generate a consumer SDK for consuming events"
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Consumer SDK - Multiple Events",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sdkType\": \"CONSUMER\",\n  \"version\": \"1.0.1\",\n  \"eventNames\": [\"order.created\", \"user.registered\", \"payment.processed\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/generate-sdk",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "generate-sdk"]
+            },
+            "description": "Generate a consumer SDK with multiple events"
+          },
+          "response": []
+        },
+        {
+          "name": "Get SDKs by Project",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/sdks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "sdks"]
+            },
+            "description": "Get all generated SDKs for a project"
+          },
+          "response": []
+        },
+        {
+          "name": "Get SDK Info by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/sdks/{{sdkId}}/info",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sdks", "{{sdkId}}", "info"]
+            },
+            "description": "Get details of a specific SDK generation"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Health & Monitoring",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "health"]
+            },
+            "description": "Check application health status"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
+

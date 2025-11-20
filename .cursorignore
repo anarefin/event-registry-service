@@ -1,0 +1,8 @@
+generated-sdks/
+build/
+.gradle/
+*.class
+*.jar
+*.war
+target/
+

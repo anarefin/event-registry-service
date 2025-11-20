@@ -1,0 +1,38 @@
+# Git
+.git
+.gitignore
+
+# Gradle
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea
+.vscode
+*.iml
+*.ipr
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated SDKs
+generated-sdks/
+
+# Documentation
+*.md
+!README.md
+
+# Test
+src/test/
+
+# Cursor
+.cursor/
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
