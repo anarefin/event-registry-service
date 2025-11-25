@@ -240,3 +240,4 @@ If auto-capture doesn't work:
 
 For issues or questions, check the application logs or refer to the main README.md
 
+

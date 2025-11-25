@@ -19,6 +19,21 @@
       "key": "eventId",
       "value": "",
       "type": "string"
+    },
+    {
+      "key": "sdkId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "producerMavenCoordinates",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "consumerMavenCoordinates",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
@@ -319,6 +334,26 @@
       "item": [
         {
           "name": "Generate Producer SDK",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('sdkId', response.id);",
+                  "    pm.environment.set('sdkId', response.id);",
+                  "    pm.collectionVariables.set('producerMavenCoordinates', response.mavenCoordinates);",
+                  "    pm.environment.set('producerMavenCoordinates', response.mavenCoordinates);",
+                  "    console.log('SDK ID saved:', response.id);",
+                  "    console.log('Maven Coordinates:', response.mavenCoordinates);",
+                  "    console.log('SDK Path:', response.sdkPath);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -342,6 +377,26 @@
         },
         {
           "name": "Generate Consumer SDK",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('sdkId', response.id);",
+                  "    pm.environment.set('sdkId', response.id);",
+                  "    pm.collectionVariables.set('consumerMavenCoordinates', response.mavenCoordinates);",
+                  "    pm.environment.set('consumerMavenCoordinates', response.mavenCoordinates);",
+                  "    console.log('SDK ID saved:', response.id);",
+                  "    console.log('Maven Coordinates:', response.mavenCoordinates);",
+                  "    console.log('SDK Path:', response.sdkPath);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [

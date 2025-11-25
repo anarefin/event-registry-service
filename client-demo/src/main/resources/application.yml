@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: client-demo
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+
+server:
+  port: 8081
+
+# SDK Configuration
+sdk:
+  rabbitmq:
+    host: ${spring.rabbitmq.host}
+    port: ${spring.rabbitmq.port}
+    username: ${spring.rabbitmq.username}
+    password: ${spring.rabbitmq.password}
+    virtual-host: ${spring.rabbitmq.virtual-host}
+  producer:
+    exchange: events.exchange
+    routing-key: order.created
+  consumer:
+    exchange: events.exchange
+    queue-name: client-demo.queue
+    routing-key: order.created
+
+logging:
+  level:
+    com.example.clientdemo: INFO
+    root: INFO
+

@@ -21,36 +21,65 @@ services:
       timeout: 5s
       retries: 5
 
-  app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: eventregistry-app
-    depends_on:
-      postgres:
-        condition: service_healthy
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: eventregistry-rabbitmq
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/eventregistry
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: postgres
-      SPRING_JPA_HIBERNATE_DDL_AUTO: create-drop
-      EVENTREGISTRY_SDK_WORKSPACE: /app/generated-sdks
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+      RABBITMQ_DEFAULT_VHOST: /
     ports:
-      - "8080:8080"
+      - "5672:5672"   # AMQP port
+      - "15672:15672" # Management UI port
     volumes:
-      - generated_sdks:/app/generated-sdks
-      - ~/.m2:/root/.m2  # Mount local Maven repository for SDK publishing
+      - rabbitmq_data:/var/lib/rabbitmq
     networks:
       - eventregistry-network
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # app:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   container_name: eventregistry-app
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #     rabbitmq:
+  #       condition: service_healthy
+  #   environment:
+  #     SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/eventregistry
+  #     SPRING_DATASOURCE_USERNAME: postgres
+  #     SPRING_DATASOURCE_PASSWORD: postgres
+  #     SPRING_JPA_HIBERNATE_DDL_AUTO: create-drop
+  #     EVENTREGISTRY_SDK_WORKSPACE: /app/generated-sdks
+  #     SPRING_RABBITMQ_HOST: rabbitmq
+  #     SPRING_RABBITMQ_PORT: 5672
+  #     SPRING_RABBITMQ_USERNAME: guest
+  #     SPRING_RABBITMQ_PASSWORD: guest
+  #   ports:
+  #     - "8080:8080"
+  #   volumes:
+  #     - generated_sdks:/app/generated-sdks
+  #     - ~/.m2:/root/.m2  # Mount local Maven repository for SDK publishing
+  #   networks:
+  #     - eventregistry-network
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
+  #     start_period: 60s
 
 volumes:
   postgres_data:
+    driver: local
+  rabbitmq_data:
     driver: local
   generated_sdks:
     driver: local

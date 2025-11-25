@@ -1,0 +1,200 @@
+{
+  "info": {
+    "name": "Client Demo - Order Service",
+    "description": "API collection for Client Demo application demonstrating SDK integration for order processing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "clientBaseUrl",
+      "value": "http://localhost:8081",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{clientBaseUrl}}/api/orders/health",
+          "host": ["{{clientBaseUrl}}"],
+          "path": ["api", "orders", "health"]
+        },
+        "description": "Check if the Order service is running"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Order - Basic",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    const response = pm.response.json();",
+              "    console.log('Order created:', response.orderId);",
+              "    console.log('Status:', response.status);",
+              "    console.log('Message:', response.message);",
+              "    pm.test('Order created successfully', function () {",
+              "        pm.expect(response.orderId).to.not.be.undefined;",
+              "        pm.expect(response.status).to.equal('PENDING');",
+              "    });",
+              "} else {",
+              "    pm.test('Request failed', function () {",
+              "        pm.expect(pm.response.code).to.equal(201);",
+              "    });",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": \"CUST-12345\",\n  \"items\": [\n    {\n      \"productId\": \"PROD-001\",\n      \"quantity\": 2,\n      \"price\": 29.99\n    },\n    {\n      \"productId\": \"PROD-002\",\n      \"quantity\": 1,\n      \"price\": 49.99\n    }\n  ],\n  \"shippingAddress\": {\n    \"street\": \"123 Main St\",\n    \"city\": \"Springfield\",\n    \"state\": \"IL\",\n    \"zipCode\": \"62701\",\n    \"country\": \"USA\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{clientBaseUrl}}/api/orders",
+          "host": ["{{clientBaseUrl}}"],
+          "path": ["api", "orders"]
+        },
+        "description": "Create a basic order with two items"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Order - Large Order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    const response = pm.response.json();",
+              "    console.log('Order created:', response.orderId);",
+              "    console.log('Total Amount:', response.totalAmount);",
+              "    pm.test('Large order created successfully', function () {",
+              "        pm.expect(response.orderId).to.not.be.undefined;",
+              "        pm.expect(response.totalAmount).to.be.above(2000);",
+              "    });",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": \"CUST-67890\",\n  \"items\": [\n    {\n      \"productId\": \"LAPTOP-001\",\n      \"quantity\": 1,\n      \"price\": 1299.99\n    },\n    {\n      \"productId\": \"MOUSE-001\",\n      \"quantity\": 1,\n      \"price\": 29.99\n    },\n    {\n      \"productId\": \"KEYBOARD-001\",\n      \"quantity\": 1,\n      \"price\": 89.99\n    },\n    {\n      \"productId\": \"MONITOR-001\",\n      \"quantity\": 2,\n      \"price\": 399.99\n    }\n  ],\n  \"shippingAddress\": {\n    \"street\": \"456 Tech Avenue\",\n    \"city\": \"San Francisco\",\n    \"state\": \"CA\",\n    \"zipCode\": \"94102\",\n    \"country\": \"USA\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{clientBaseUrl}}/api/orders",
+          "host": ["{{clientBaseUrl}}"],
+          "path": ["api", "orders"]
+        },
+        "description": "Create a large order with multiple tech items"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Order - Single Item",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    const response = pm.response.json();",
+              "    console.log('Order created:', response.orderId);",
+              "    pm.test('Single item order created', function () {",
+              "        pm.expect(response.orderId).to.not.be.undefined;",
+              "    });",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": \"CUST-99999\",\n  \"items\": [\n    {\n      \"productId\": \"BOOK-001\",\n      \"quantity\": 3,\n      \"price\": 19.99\n    }\n  ],\n  \"shippingAddress\": {\n    \"street\": \"789 Reading Lane\",\n    \"city\": \"Boston\",\n    \"state\": \"MA\",\n    \"zipCode\": \"02101\",\n    \"country\": \"USA\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{clientBaseUrl}}/api/orders",
+          "host": ["{{clientBaseUrl}}"],
+          "path": ["api", "orders"]
+        },
+        "description": "Create an order with a single item type"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Order - Minimal",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    const response = pm.response.json();",
+              "    console.log('Minimal order created:', response.orderId);",
+              "    pm.test('Minimal order created', function () {",
+              "        pm.expect(response.orderId).to.not.be.undefined;",
+              "    });",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": \"CUST-MIN-001\",\n  \"items\": [\n    {\n      \"productId\": \"SAMPLE-PROD\",\n      \"quantity\": 1,\n      \"price\": 9.99\n    }\n  ],\n  \"shippingAddress\": {\n    \"street\": \"1 Test Street\",\n    \"city\": \"Testville\",\n    \"state\": \"TS\",\n    \"zipCode\": \"00000\",\n    \"country\": \"USA\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{clientBaseUrl}}/api/orders",
+          "host": ["{{clientBaseUrl}}"],
+          "path": ["api", "orders"]
+        },
+        "description": "Create a minimal order for quick testing"
+      },
+      "response": []
+    }
+  ]
+}
+

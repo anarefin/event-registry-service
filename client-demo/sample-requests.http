@@ -1,0 +1,100 @@
+### Client Demo API Sample Requests
+### Use with REST Client extensions in VS Code or IntelliJ IDEA
+
+### Health Check
+GET http://localhost:8081/api/orders/health
+
+###
+
+### Create Order - Basic Example
+POST http://localhost:8081/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "CUST-12345",
+  "items": [
+    {
+      "productId": "PROD-001",
+      "quantity": 2,
+      "price": 29.99
+    },
+    {
+      "productId": "PROD-002",
+      "quantity": 1,
+      "price": 49.99
+    }
+  ],
+  "shippingAddress": {
+    "street": "123 Main St",
+    "city": "Springfield",
+    "state": "IL",
+    "zipCode": "62701",
+    "country": "USA"
+  }
+}
+
+###
+
+### Create Order - Large Order
+POST http://localhost:8081/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "CUST-67890",
+  "items": [
+    {
+      "productId": "LAPTOP-001",
+      "quantity": 1,
+      "price": 1299.99
+    },
+    {
+      "productId": "MOUSE-001",
+      "quantity": 1,
+      "price": 29.99
+    },
+    {
+      "productId": "KEYBOARD-001",
+      "quantity": 1,
+      "price": 89.99
+    },
+    {
+      "productId": "MONITOR-001",
+      "quantity": 2,
+      "price": 399.99
+    }
+  ],
+  "shippingAddress": {
+    "street": "456 Tech Avenue",
+    "city": "San Francisco",
+    "state": "CA",
+    "zipCode": "94102",
+    "country": "USA"
+  }
+}
+
+###
+
+### Create Order - Single Item
+POST http://localhost:8081/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "CUST-99999",
+  "items": [
+    {
+      "productId": "BOOK-001",
+      "quantity": 3,
+      "price": 19.99
+    }
+  ],
+  "shippingAddress": {
+    "street": "789 Reading Lane",
+    "city": "Boston",
+    "state": "MA",
+    "zipCode": "02101",
+    "country": "USA"
+  }
+}
+
+###
+

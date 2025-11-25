@@ -244,3 +244,4 @@ Need help? Check:
 - `README.md` - Project overview
 - Application logs: `docker compose logs app`
 
+
