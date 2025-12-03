@@ -14,7 +14,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -185,9 +184,21 @@ public class SdkGeneratorService {
         writeFile(sdkDir, packagePath + "/publisher/RabbitMQEventPublisher.java",
                 templateService.processTemplate("producer/RabbitMQEventPublisher.java.ftl", dataModel));
         
-        // Generate config
+        // Generate config classes
         writeFile(sdkDir, packagePath + "/config/PublisherConfig.java",
                 templateService.processTemplate("producer/PublisherConfig.java.ftl", dataModel));
+        writeFile(sdkDir, packagePath + "/config/RabbitMQConnectionProperties.java",
+                templateService.processTemplate("producer/RabbitMQConnectionProperties.java.ftl", dataModel));
+        writeFile(sdkDir, packagePath + "/config/ProducerProperties.java",
+                templateService.processTemplate("producer/ProducerProperties.java.ftl", dataModel));
+        writeFile(sdkDir, packagePath + "/config/RabbitMQProducerAutoConfiguration.java",
+                templateService.processTemplate("producer/RabbitMQProducerAutoConfiguration.java.ftl", dataModel));
+        
+        // Generate Spring Boot auto-configuration registration
+        String metaInfPath = "src/main/resources/META-INF/spring";
+        Files.createDirectories(sdkDir.resolve(metaInfPath));
+        writeFile(sdkDir, metaInfPath + "/org.springframework.boot.autoconfigure.AutoConfiguration.imports",
+                templateService.processTemplate("producer/spring-boot-autoconfigure.ftl", dataModel));
         
         // Generate utilities
         writeFile(sdkDir, packagePath + "/util/JsonSerializer.java",
@@ -234,9 +245,21 @@ public class SdkGeneratorService {
         writeFile(sdkDir, packagePath + "/consumer/MessageListener.java",
                 templateService.processTemplate("consumer/MessageListener.java.ftl", dataModel));
         
-        // Generate config
+        // Generate config classes
         writeFile(sdkDir, packagePath + "/config/ConsumerConfig.java",
                 templateService.processTemplate("consumer/ConsumerConfig.java.ftl", dataModel));
+        writeFile(sdkDir, packagePath + "/config/RabbitMQConnectionProperties.java",
+                templateService.processTemplate("consumer/RabbitMQConnectionProperties.java.ftl", dataModel));
+        writeFile(sdkDir, packagePath + "/config/ConsumerProperties.java",
+                templateService.processTemplate("consumer/ConsumerProperties.java.ftl", dataModel));
+        writeFile(sdkDir, packagePath + "/config/RabbitMQConsumerAutoConfiguration.java",
+                templateService.processTemplate("consumer/RabbitMQConsumerAutoConfiguration.java.ftl", dataModel));
+        
+        // Generate Spring Boot auto-configuration registration
+        String metaInfPath = "src/main/resources/META-INF/spring";
+        Files.createDirectories(sdkDir.resolve(metaInfPath));
+        writeFile(sdkDir, metaInfPath + "/org.springframework.boot.autoconfigure.AutoConfiguration.imports",
+                templateService.processTemplate("consumer/spring-boot-autoconfigure.ftl", dataModel));
         
         // Generate utilities
         writeFile(sdkDir, packagePath + "/util/JsonDeserializer.java",

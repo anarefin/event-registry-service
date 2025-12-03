@@ -7,14 +7,16 @@ import org.springframework.stereotype.Component;
 
 /**
  * Event listener for OrderCreatedEvent
- * Demonstrates consumer SDK integration
+ * Demonstrates consumer SDK integration with auto-configuration
  * 
- * Note: After generating the consumer SDK, uncomment and update
- * the imports and implementation with actual SDK classes.
+ * The SDK provides automatic configuration for RabbitMQ connection and queue management.
+ * Simply implement MessageListener<T> and the framework handles the rest.
  * 
- * Example imports:
- * import com.eventregistry.sdk.projectname.model.OrderCreatedEvent;
- * import com.eventregistry.sdk.projectname.consumer.MessageListener;
+ * To use the latest SDK:
+ * 1. Generate consumer SDK via Event Registry Service API
+ * 2. Run 'gradle publishToMavenLocal' in generated SDK directory
+ * 3. Update Maven coordinates in build.gradle
+ * 4. Implement MessageListener<OrderCreatedEvent>
  */
 @Component
 @Slf4j
@@ -22,59 +24,79 @@ public class OrderEventListener implements MessageListener<OrderCreatedEvent> {
 
     /**
      * Handle incoming OrderCreatedEvent
-     * Note: The current SDK was generated with a user registration schema
-     * For demonstration purposes, we're receiving events with user registration fields
+     * This method is automatically invoked when an event is received from RabbitMQ
      */
     @Override
     public void onMessage(OrderCreatedEvent event) {
-        log.info("=== Received OrderCreatedEvent ===");
-        log.info("User ID (Order ID): {}", event.getUserId());
-        log.info("Username (Customer ID): {}", event.getUsername());
-        log.info("Email: {}", event.getEmail());
-        log.info("Registration Date (Order Date): {}", event.getRegistrationDate());
+        log.info("╔═══════════════════════════════════════════════════════════╗");
+        log.info("║          ORDER CREATED EVENT RECEIVED                     ║");
+        log.info("╚═══════════════════════════════════════════════════════════╝");
         
-        if (event.getPreferences() != null && !event.getPreferences().isEmpty()) {
-            log.info("Preferences:");
-            event.getPreferences().forEach(pref -> {
-                log.info("  - {}", pref);
+        // Log order details based on actual OrderCreated schema
+        log.info("Order ID: {}", event.getOrderId());
+        log.info("Customer ID: {}", event.getCustomerId());
+        log.info("Order Date: {}", event.getOrderDate());
+        log.info("Status: {}", event.getStatus());
+        log.info("Total Amount: ${}", event.getTotalAmount());
+        
+        // Log order items
+        if (event.getItems() != null && !event.getItems().isEmpty()) {
+            log.info("Order Items ({} items):", event.getItems().size());
+            event.getItems().forEach(item -> {
+                log.info("  - Product: {}, Quantity: {}, Price: ${}", 
+                    item.getProductId(), 
+                    item.getQuantity(), 
+                    item.getPrice());
             });
         }
         
-        if (event.getProfile() != null && !event.getProfile().isEmpty()) {
-            log.info("Profile (Additional Data):");
-            event.getProfile().forEach((key, value) -> {
-                log.info("  - {}: {}", key, value);
-            });
+        // Log shipping address
+        if (event.getShippingAddress() != null) {
+            var address = event.getShippingAddress();
+            log.info("Shipping Address: {}, {}, {} {}, {}", 
+                address.getStreet(),
+                address.getCity(),
+                address.getState(),
+                address.getZipCode(),
+                address.getCountry());
         }
         
-        log.info("=== Processing Order ===");
+        log.info("─────────────────────────────────────────────────────────────");
         
         try {
-            // Simulate order processing
+            // Process the order with business logic
             processOrder(event);
-            log.info("Order processed successfully: {}", event.getUserId());
+            log.info("✓ Order processed successfully: {}", event.getOrderId());
         } catch (Exception e) {
-            log.error("Failed to process order: {}", event.getUserId(), e);
+            log.error("✗ Failed to process order: {}", event.getOrderId(), e);
+            // In production, you might want to:
+            // - Send to dead letter queue
+            // - Trigger compensation logic
+            // - Alert monitoring system
             throw new RuntimeException("Order processing failed", e);
         }
     }
 
     /**
-     * Process the order (business logic)
+     * Business logic for order processing
      */
     private void processOrder(OrderCreatedEvent event) {
-        // Example processing steps:
-        // 1. Validate inventory
-        // 2. Reserve stock
-        // 3. Calculate shipping
-        // 4. Update order status
-        // 5. Send confirmation email
+        log.info("▸ Validating inventory for order: {}", event.getOrderId());
+        // TODO: Check inventory availability
         
-        log.info("Validating inventory for order: {}", event.getUserId());
-        log.info("Reserving stock for order: {}", event.getUserId());
-        log.info("Calculating shipping for order: {}", event.getUserId());
-        log.info("Order processing completed for: {}", event.getUserId());
-        log.warn("SDK was generated with user registration schema - received data was interpreted as order information");
+        log.info("▸ Reserving stock for order: {}", event.getOrderId());
+        // TODO: Reserve items from inventory
+        
+        log.info("▸ Calculating shipping for order: {}", event.getOrderId());
+        // TODO: Calculate shipping costs based on address
+        
+        log.info("▸ Updating order status to CONFIRMED");
+        // TODO: Update order status in database
+        
+        log.info("▸ Sending confirmation email to customer");
+        // TODO: Trigger email notification
+        
+        log.info("✓ Order processing workflow completed for: {}", event.getOrderId());
     }
 }
 

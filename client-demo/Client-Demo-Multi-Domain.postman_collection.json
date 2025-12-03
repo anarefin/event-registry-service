@@ -1,0 +1,465 @@
+{
+  "info": {
+    "name": "Client Demo - Multi-Domain Testing",
+    "description": "Test all 4 domains from Advanced-Events-Demo using client-demo application. Each domain demonstrates Producer and Consumer SDK integration.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "clientBaseUrl",
+      "value": "http://localhost:8081",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Checks",
+      "item": [
+        {
+          "name": "Health - Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/orders/health",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "orders", "health"]
+            },
+            "description": "Check if Order service is running"
+          },
+          "response": []
+        },
+        {
+          "name": "Health - Inventory",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/inventory/health",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "inventory", "health"]
+            },
+            "description": "Check if Inventory service is running"
+          },
+          "response": []
+        }
+      ],
+      "description": "Health check endpoints for all domains"
+    },
+    {
+      "name": "1. E-Commerce (Orders)",
+      "item": [
+        {
+          "name": "Create Order - Basic",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.test('Order created successfully', function () {",
+                  "        pm.expect(response.orderId).to.not.be.undefined;",
+                  "        pm.expect(response.status).to.equal('PENDING');",
+                  "    });",
+                  "    console.log('✅ Order created:', response.orderId);",
+                  "    console.log('📦 Total:', '$' + response.totalAmount);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"CUST-12345\",\n  \"items\": [\n    {\n      \"productId\": \"PROD-001\",\n      \"quantity\": 2,\n      \"price\": 29.99\n    },\n    {\n      \"productId\": \"PROD-002\",\n      \"quantity\": 1,\n      \"price\": 49.99\n    }\n  ],\n  \"shippingAddress\": {\n    \"street\": \"123 Main St\",\n    \"city\": \"Springfield\",\n    \"state\": \"IL\",\n    \"zipCode\": \"62701\",\n    \"country\": \"USA\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/orders",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "orders"]
+            },
+            "description": "Create a basic order - Publishes order.created event"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Order - Large Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    console.log('✅ Large order created:', response.orderId);",
+                  "    console.log('💰 Total:', '$' + response.totalAmount);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"CUST-VIP-001\",\n  \"items\": [\n    {\n      \"productId\": \"LAPTOP-001\",\n      \"quantity\": 1,\n      \"price\": 1299.99\n    },\n    {\n      \"productId\": \"MOUSE-001\",\n      \"quantity\": 1,\n      \"price\": 29.99\n    },\n    {\n      \"productId\": \"KEYBOARD-001\",\n      \"quantity\": 1,\n      \"price\": 89.99\n    },\n    {\n      \"productId\": \"MONITOR-001\",\n      \"quantity\": 2,\n      \"price\": 399.99\n    }\n  ],\n  \"shippingAddress\": {\n    \"street\": \"456 Tech Avenue\",\n    \"city\": \"San Francisco\",\n    \"state\": \"CA\",\n    \"zipCode\": \"94102\",\n    \"country\": \"USA\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/orders",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "orders"]
+            },
+            "description": "Create a large order with multiple tech items"
+          },
+          "response": []
+        }
+      ],
+      "description": "E-commerce domain - Order management events"
+    },
+    {
+      "name": "2. Inventory Management",
+      "item": [
+        {
+          "name": "Update Stock - Sale",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.test('Stock updated successfully', function () {",
+                  "        pm.expect(response.productId).to.not.be.undefined;",
+                  "    });",
+                  "    console.log('✅ Stock updated:', response.productId);",
+                  "    console.log('📊 Change:', response.previousQuantity + ' → ' + response.currentQuantity);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"PROD-12345\",\n  \"sku\": \"SKU-ABC-001\",\n  \"warehouseId\": \"WH-CENTRAL\",\n  \"previousQuantity\": 150,\n  \"currentQuantity\": 145,\n  \"changeReason\": \"SALE\",\n  \"updatedBy\": \"system\",\n  \"orderId\": \"ORD-78910\"\n}"
+            },
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/inventory/stock",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "inventory", "stock"]
+            },
+            "description": "Update stock after sale - Publishes inventory.stock.updated event"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Stock - Restock",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    console.log('✅ Stock restocked:', response.productId);",
+                  "    console.log('📦 New quantity:', response.currentQuantity);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"PROD-67890\",\n  \"sku\": \"SKU-XYZ-002\",\n  \"warehouseId\": \"WH-WEST\",\n  \"previousQuantity\": 5,\n  \"currentQuantity\": 105,\n  \"changeReason\": \"RESTOCK\",\n  \"updatedBy\": \"warehouse-manager\"\n}"
+            },
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/inventory/stock",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "inventory", "stock"]
+            },
+            "description": "Restock inventory - Large quantity increase"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Stock - Low Stock Alert",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    if (response.currentQuantity < 10) {",
+                  "        console.log('⚠️  LOW STOCK ALERT: ' + response.productId);",
+                  "        console.log('📉 Only ' + response.currentQuantity + ' units left!');",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"PROD-LOW-STOCK\",\n  \"sku\": \"SKU-ALERT-001\",\n  \"warehouseId\": \"WH-EAST\",\n  \"previousQuantity\": 12,\n  \"currentQuantity\": 8,\n  \"changeReason\": \"SALE\",\n  \"updatedBy\": \"system\"\n}"
+            },
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/inventory/stock",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "inventory", "stock"]
+            },
+            "description": "Update stock to trigger low stock alert (< 10 units)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Stock - Damaged",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"PROD-DAMAGED\",\n  \"sku\": \"SKU-DMG-001\",\n  \"warehouseId\": \"WH-CENTRAL\",\n  \"previousQuantity\": 50,\n  \"currentQuantity\": 48,\n  \"changeReason\": \"DAMAGED\",\n  \"updatedBy\": \"qa-team\"\n}"
+            },
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/inventory/stock",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "inventory", "stock"]
+            },
+            "description": "Update stock for damaged goods"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Stock - Return",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"PROD-RETURN\",\n  \"sku\": \"SKU-RET-001\",\n  \"warehouseId\": \"WH-SOUTH\",\n  \"previousQuantity\": 20,\n  \"currentQuantity\": 22,\n  \"changeReason\": \"RETURN\",\n  \"updatedBy\": \"customer-service\",\n  \"orderId\": \"ORD-RETURN-123\"\n}"
+            },
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/inventory/stock",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "inventory", "stock"]
+            },
+            "description": "Update stock for customer return"
+          },
+          "response": []
+        }
+      ],
+      "description": "Inventory Management domain - Stock tracking and warehouse operations\n\nSETUP REQUIRED:\n1. Generate Inventory Management SDKs using Advanced-Events-Demo collection\n2. Publish to Maven Local\n3. Add dependency to build.gradle\n4. Uncomment code in InventoryService.java and StockUpdatedEventListener.java\n5. Rebuild and run"
+    },
+    {
+      "name": "3. Shipping & Logistics",
+      "item": [
+        {
+          "name": "Create Shipment - Express",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"ORD-78910\",\n  \"carrier\": \"UPS\",\n  \"serviceType\": \"EXPRESS\",\n  \"origin\": {\n    \"warehouseId\": \"WH-CENTRAL\",\n    \"city\": \"Chicago\",\n    \"state\": \"IL\",\n    \"country\": \"USA\"\n  },\n  \"destination\": {\n    \"street\": \"123 Main St\",\n    \"city\": \"New York\",\n    \"state\": \"NY\",\n    \"zipCode\": \"10001\",\n    \"country\": \"USA\"\n  },\n  \"items\": [\n    {\n      \"productId\": \"PROD-12345\",\n      \"quantity\": 5,\n      \"weight\": 2.5,\n      \"weightUnit\": \"kg\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/shipping/shipment",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "shipping", "shipment"]
+            },
+            "description": "Create express shipment - Publishes shipping.shipment.created event\n\nSETUP REQUIRED:\n1. Generate Shipping & Logistics SDKs\n2. Implement ShippingController and ShippingService\n3. Uncomment and configure"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Shipment - Standard",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"ORD-99999\",\n  \"carrier\": \"FedEx\",\n  \"serviceType\": \"STANDARD\",\n  \"origin\": {\n    \"warehouseId\": \"WH-WEST\",\n    \"city\": \"Los Angeles\",\n    \"state\": \"CA\",\n    \"country\": \"USA\"\n  },\n  \"destination\": {\n    \"street\": \"456 Oak Avenue\",\n    \"city\": \"Seattle\",\n    \"state\": \"WA\",\n    \"zipCode\": \"98101\",\n    \"country\": \"USA\"\n  },\n  \"items\": [\n    {\n      \"productId\": \"PROD-67890\",\n      \"quantity\": 2,\n      \"weight\": 1.5,\n      \"weightUnit\": \"kg\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/shipping/shipment",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "shipping", "shipment"]
+            },
+            "description": "Create standard shipment"
+          },
+          "response": []
+        }
+      ],
+      "description": "Shipping & Logistics domain - Shipment tracking and delivery\n\nNOTE: Implementation files need to be created:\n- ShippingController.java\n- ShippingService.java\n- ShipmentEventListener.java\n- Shipping DTOs"
+    },
+    {
+      "name": "4. Notification Service",
+      "item": [
+        {
+          "name": "Send Email - Transactional",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipientEmail\": \"customer@example.com\",\n  \"recipientName\": \"John Doe\",\n  \"subject\": \"Your order has been shipped!\",\n  \"templateId\": \"order-shipped-template\",\n  \"category\": \"TRANSACTIONAL\",\n  \"provider\": \"SendGrid\",\n  \"metadata\": {\n    \"userId\": \"USER-123\",\n    \"orderId\": \"ORD-78910\",\n    \"triggeredBy\": \"order-fulfillment-service\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/notifications/email",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "notifications", "email"]
+            },
+            "description": "Send transactional email - Publishes notification.email.sent event\n\nSETUP REQUIRED:\n1. Generate Notification Service SDKs\n2. Implement NotificationController and NotificationService\n3. Uncomment and configure"
+          },
+          "response": []
+        },
+        {
+          "name": "Send Email - Marketing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipientEmail\": \"subscriber@example.com\",\n  \"recipientName\": \"Jane Smith\",\n  \"subject\": \"Special offer just for you!\",\n  \"templateId\": \"marketing-campaign-template\",\n  \"category\": \"MARKETING\",\n  \"provider\": \"Mailgun\",\n  \"metadata\": {\n    \"campaignId\": \"CAMPAIGN-2024-001\",\n    \"triggeredBy\": \"marketing-automation\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/notifications/email",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "notifications", "email"]
+            },
+            "description": "Send marketing email"
+          },
+          "response": []
+        }
+      ],
+      "description": "Notification Service domain - Multi-channel notifications\n\nNOTE: Implementation files need to be created:\n- NotificationController.java\n- NotificationService.java\n- EmailSentEventListener.java\n- Notification DTOs"
+    },
+    {
+      "name": "5. Analytics Platform",
+      "item": [
+        {
+          "name": "Track Activity - Add to Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"USER-123\",\n  \"sessionId\": \"SESS-456\",\n  \"activityType\": \"ADD_TO_CART\",\n  \"page\": {\n    \"url\": \"https://shop.example.com/products/widget\",\n    \"title\": \"Amazing Widget - Shop\",\n    \"referrer\": \"https://shop.example.com/search\"\n  },\n  \"device\": {\n    \"type\": \"MOBILE\",\n    \"os\": \"iOS 17.1\",\n    \"browser\": \"Safari\",\n    \"screenResolution\": \"1170x2532\"\n  },\n  \"location\": {\n    \"country\": \"USA\",\n    \"city\": \"San Francisco\",\n    \"timezone\": \"America/Los_Angeles\"\n  },\n  \"metadata\": {\n    \"productId\": \"PROD-12345\",\n    \"price\": 29.99,\n    \"currency\": \"USD\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/analytics/activity",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "analytics", "activity"]
+            },
+            "description": "Track user activity - Publishes analytics.user.activity event\n\nSETUP REQUIRED:\n1. Generate Analytics Platform SDKs\n2. Implement AnalyticsController and AnalyticsService\n3. Uncomment and configure"
+          },
+          "response": []
+        },
+        {
+          "name": "Track Activity - Page View",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"USER-789\",\n  \"sessionId\": \"SESS-012\",\n  \"activityType\": \"PAGE_VIEW\",\n  \"page\": {\n    \"url\": \"https://shop.example.com/products/gadget\",\n    \"title\": \"Cool Gadget\",\n    \"referrer\": \"https://google.com\"\n  },\n  \"device\": {\n    \"type\": \"DESKTOP\",\n    \"os\": \"Windows 11\",\n    \"browser\": \"Chrome\",\n    \"screenResolution\": \"1920x1080\"\n  },\n  \"location\": {\n    \"country\": \"USA\",\n    \"city\": \"New York\",\n    \"timezone\": \"America/New_York\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{clientBaseUrl}}/api/analytics/activity",
+              "host": ["{{clientBaseUrl}}"],
+              "path": ["api", "analytics", "activity"]
+            },
+            "description": "Track page view activity"
+          },
+          "response": []
+        }
+      ],
+      "description": "Analytics Platform domain - User behavior tracking\n\nNOTE: Implementation files need to be created:\n- AnalyticsController.java\n- AnalyticsService.java\n- UserActivityEventListener.java\n- Analytics DTOs"
+    }
+  ]
+}
+

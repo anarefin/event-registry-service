@@ -1,0 +1,918 @@
+{
+  "info": {
+    "name": "Advanced Events Demo - Multi-Domain",
+    "description": "Comprehensive collection demonstrating various event types across different business domains: Inventory, Shipping, Notifications, Analytics, and Product Catalog",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "inventoryProjectId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "shippingProjectId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "notificationProjectId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "analyticsProjectId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "inventoryEventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "shippingEventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "notificationEventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "analyticsEventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "producerSdkId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "consumerSdkId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Setup - Create Projects",
+      "item": [
+        {
+          "name": "1. Create Inventory Management Project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('inventoryProjectId', response.id);",
+                  "    pm.environment.set('inventoryProjectId', response.id);",
+                  "    console.log('✅ Inventory Project ID:', response.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"inventory-management\",\n  \"groupId\": \"com.example.inventory\",\n  \"description\": \"Inventory and stock management system - tracks product availability, stock levels, and warehouse operations\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            },
+            "description": "Create project for inventory management events"
+          },
+          "response": []
+        },
+        {
+          "name": "2. Create Shipping & Logistics Project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('shippingProjectId', response.id);",
+                  "    pm.environment.set('shippingProjectId', response.id);",
+                  "    console.log('✅ Shipping Project ID:', response.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"shipping-logistics\",\n  \"groupId\": \"com.example.shipping\",\n  \"description\": \"Shipping and logistics tracking system - manages shipments, deliveries, and carrier updates\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            },
+            "description": "Create project for shipping and logistics events"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Create Notification Service Project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('notificationProjectId', response.id);",
+                  "    pm.environment.set('notificationProjectId', response.id);",
+                  "    console.log('✅ Notification Project ID:', response.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"notification-service\",\n  \"groupId\": \"com.example.notifications\",\n  \"description\": \"Multi-channel notification service - handles email, SMS, push notifications, and in-app messages\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            },
+            "description": "Create project for notification events"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Create Analytics Platform Project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('analyticsProjectId', response.id);",
+                  "    pm.environment.set('analyticsProjectId', response.id);",
+                  "    console.log('✅ Analytics Project ID:', response.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"analytics-platform\",\n  \"groupId\": \"com.example.analytics\",\n  \"description\": \"Analytics and tracking platform - collects user behavior, metrics, and business intelligence data\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            },
+            "description": "Create project for analytics events"
+          },
+          "response": []
+        }
+      ],
+      "description": "Create all projects for different business domains"
+    },
+    {
+      "name": "Inventory Events",
+      "item": [
+        {
+          "name": "Register - Stock Updated Event",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('inventoryEventId', response.id);",
+                  "    console.log('✅ Stock Updated Event ID:', response.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"inventory.stock.updated\",\n  \"exchange\": \"inventory.events\",\n  \"routingKey\": \"inventory.stock.updated\",\n  \"fanoutEnabled\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{inventoryProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{inventoryProjectId}}", "events"]
+            },
+            "description": "Register event for stock level updates"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Schema - Stock Updated v1.0.0",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"1.0.0\",\n  \"schema\": {\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"title\": \"StockUpdated\",\n    \"description\": \"Event emitted when product stock levels are updated\",\n    \"properties\": {\n      \"productId\": {\n        \"type\": \"string\",\n        \"description\": \"Unique product identifier\"\n      },\n      \"sku\": {\n        \"type\": \"string\",\n        \"description\": \"Stock Keeping Unit\"\n      },\n      \"warehouseId\": {\n        \"type\": \"string\",\n        \"description\": \"Warehouse identifier\"\n      },\n      \"previousQuantity\": {\n        \"type\": \"integer\",\n        \"description\": \"Previous stock quantity\"\n      },\n      \"currentQuantity\": {\n        \"type\": \"integer\",\n        \"description\": \"Current stock quantity\"\n      },\n      \"changeReason\": {\n        \"type\": \"string\",\n        \"description\": \"Reason for stock change\",\n        \"enum\": [\"SALE\", \"RESTOCK\", \"RETURN\", \"ADJUSTMENT\", \"DAMAGED\", \"TRANSFER\"]\n      },\n      \"timestamp\": {\n        \"type\": \"string\",\n        \"format\": \"date-time\",\n        \"description\": \"When the stock was updated\"\n      },\n      \"metadata\": {\n        \"type\": \"object\",\n        \"description\": \"Additional metadata\",\n        \"properties\": {\n          \"updatedBy\": {\n            \"type\": \"string\",\n            \"description\": \"User who made the update\"\n          },\n          \"orderId\": {\n            \"type\": \"string\",\n            \"description\": \"Related order ID if applicable\"\n          }\n        }\n      }\n    },\n    \"required\": [\"productId\", \"sku\", \"warehouseId\", \"currentQuantity\", \"changeReason\", \"timestamp\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events/{{inventoryEventId}}/versions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events", "{{inventoryEventId}}", "versions"]
+            },
+            "description": "Add schema for stock updated event"
+          },
+          "response": []
+        },
+        {
+          "name": "Register - Low Stock Alert Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"inventory.low.stock.alert\",\n  \"exchange\": \"inventory.alerts\",\n  \"routingKey\": \"inventory.alert.low_stock\",\n  \"fanoutEnabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{inventoryProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{inventoryProjectId}}", "events"]
+            },
+            "description": "Register event for low stock alerts (with fanout for multiple listeners)"
+          },
+          "response": []
+        },
+        {
+          "name": "Register - Product Restocked Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"inventory.product.restocked\",\n  \"exchange\": \"inventory.events\",\n  \"routingKey\": \"inventory.product.restocked\",\n  \"fanoutEnabled\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{inventoryProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{inventoryProjectId}}", "events"]
+            },
+            "description": "Register event for product restock notifications"
+          },
+          "response": []
+        }
+      ],
+      "description": "Inventory management events for stock tracking"
+    },
+    {
+      "name": "Shipping & Logistics Events",
+      "item": [
+        {
+          "name": "Register - Shipment Created Event",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('shippingEventId', response.id);",
+                  "    console.log('✅ Shipment Created Event ID:', response.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"shipping.shipment.created\",\n  \"exchange\": \"shipping.events\",\n  \"routingKey\": \"shipping.shipment.created\",\n  \"fanoutEnabled\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{shippingProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{shippingProjectId}}", "events"]
+            },
+            "description": "Register event for new shipment creation"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Schema - Shipment Created v1.0.0",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"1.0.0\",\n  \"schema\": {\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"title\": \"ShipmentCreated\",\n    \"description\": \"Event emitted when a new shipment is created\",\n    \"properties\": {\n      \"shipmentId\": {\n        \"type\": \"string\",\n        \"description\": \"Unique shipment identifier\"\n      },\n      \"trackingNumber\": {\n        \"type\": \"string\",\n        \"description\": \"Carrier tracking number\"\n      },\n      \"orderId\": {\n        \"type\": \"string\",\n        \"description\": \"Associated order ID\"\n      },\n      \"carrier\": {\n        \"type\": \"string\",\n        \"description\": \"Shipping carrier name\",\n        \"enum\": [\"UPS\", \"FedEx\", \"DHL\", \"USPS\", \"LOCAL_COURIER\"]\n      },\n      \"serviceType\": {\n        \"type\": \"string\",\n        \"description\": \"Type of shipping service\",\n        \"enum\": [\"STANDARD\", \"EXPRESS\", \"OVERNIGHT\", \"TWO_DAY\", \"ECONOMY\"]\n      },\n      \"origin\": {\n        \"type\": \"object\",\n        \"description\": \"Shipment origin\",\n        \"properties\": {\n          \"warehouseId\": {\"type\": \"string\"},\n          \"city\": {\"type\": \"string\"},\n          \"state\": {\"type\": \"string\"},\n          \"country\": {\"type\": \"string\"}\n        }\n      },\n      \"destination\": {\n        \"type\": \"object\",\n        \"description\": \"Shipment destination\",\n        \"properties\": {\n          \"street\": {\"type\": \"string\"},\n          \"city\": {\"type\": \"string\"},\n          \"state\": {\"type\": \"string\"},\n          \"zipCode\": {\"type\": \"string\"},\n          \"country\": {\"type\": \"string\"}\n        }\n      },\n      \"estimatedDeliveryDate\": {\n        \"type\": \"string\",\n        \"format\": \"date-time\",\n        \"description\": \"Estimated delivery date\"\n      },\n      \"items\": {\n        \"type\": \"array\",\n        \"description\": \"Items in shipment\",\n        \"items\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"productId\": {\"type\": \"string\"},\n            \"quantity\": {\"type\": \"integer\"},\n            \"weight\": {\"type\": \"number\"},\n            \"weightUnit\": {\"type\": \"string\", \"enum\": [\"kg\", \"lb\"]}\n          }\n        }\n      },\n      \"createdAt\": {\n        \"type\": \"string\",\n        \"format\": \"date-time\"\n      }\n    },\n    \"required\": [\"shipmentId\", \"trackingNumber\", \"orderId\", \"carrier\", \"serviceType\", \"destination\", \"createdAt\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events/{{shippingEventId}}/versions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events", "{{shippingEventId}}", "versions"]
+            },
+            "description": "Add schema for shipment created event"
+          },
+          "response": []
+        },
+        {
+          "name": "Register - Delivery Status Updated Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"shipping.delivery.status.updated\",\n  \"exchange\": \"shipping.tracking\",\n  \"routingKey\": \"shipping.status.#\",\n  \"fanoutEnabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{shippingProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{shippingProjectId}}", "events"]
+            },
+            "description": "Register event for delivery status updates"
+          },
+          "response": []
+        },
+        {
+          "name": "Register - Package Delivered Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"shipping.package.delivered\",\n  \"exchange\": \"shipping.events\",\n  \"routingKey\": \"shipping.package.delivered\",\n  \"fanoutEnabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{shippingProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{shippingProjectId}}", "events"]
+            },
+            "description": "Register event for successful delivery"
+          },
+          "response": []
+        }
+      ],
+      "description": "Shipping and logistics tracking events"
+    },
+    {
+      "name": "Notification Events",
+      "item": [
+        {
+          "name": "Register - Email Sent Event",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('notificationEventId', response.id);",
+                  "    console.log('✅ Email Sent Event ID:', response.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"notification.email.sent\",\n  \"exchange\": \"notification.events\",\n  \"routingKey\": \"notification.email.sent\",\n  \"fanoutEnabled\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{notificationProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{notificationProjectId}}", "events"]
+            },
+            "description": "Register event for email notifications"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Schema - Email Sent v1.0.0",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"1.0.0\",\n  \"schema\": {\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"title\": \"EmailSent\",\n    \"description\": \"Event emitted when an email is successfully sent\",\n    \"properties\": {\n      \"emailId\": {\n        \"type\": \"string\",\n        \"description\": \"Unique email identifier\"\n      },\n      \"recipientEmail\": {\n        \"type\": \"string\",\n        \"format\": \"email\",\n        \"description\": \"Recipient email address\"\n      },\n      \"recipientName\": {\n        \"type\": \"string\",\n        \"description\": \"Recipient name\"\n      },\n      \"subject\": {\n        \"type\": \"string\",\n        \"description\": \"Email subject line\"\n      },\n      \"templateId\": {\n        \"type\": \"string\",\n        \"description\": \"Template used for the email\"\n      },\n      \"category\": {\n        \"type\": \"string\",\n        \"description\": \"Email category\",\n        \"enum\": [\"TRANSACTIONAL\", \"MARKETING\", \"NOTIFICATION\", \"ALERT\", \"SYSTEM\"]\n      },\n      \"sentAt\": {\n        \"type\": \"string\",\n        \"format\": \"date-time\",\n        \"description\": \"When the email was sent\"\n      },\n      \"provider\": {\n        \"type\": \"string\",\n        \"description\": \"Email service provider\",\n        \"enum\": [\"SendGrid\", \"AWS_SES\", \"Mailgun\", \"Postmark\"]\n      },\n      \"metadata\": {\n        \"type\": \"object\",\n        \"description\": \"Additional metadata\",\n        \"properties\": {\n          \"userId\": {\"type\": \"string\"},\n          \"campaignId\": {\"type\": \"string\"},\n          \"triggeredBy\": {\"type\": \"string\"}\n        }\n      }\n    },\n    \"required\": [\"emailId\", \"recipientEmail\", \"subject\", \"category\", \"sentAt\", \"provider\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events/{{notificationEventId}}/versions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events", "{{notificationEventId}}", "versions"]
+            },
+            "description": "Add schema for email sent event"
+          },
+          "response": []
+        },
+        {
+          "name": "Register - SMS Sent Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"notification.sms.sent\",\n  \"exchange\": \"notification.events\",\n  \"routingKey\": \"notification.sms.sent\",\n  \"fanoutEnabled\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{notificationProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{notificationProjectId}}", "events"]
+            },
+            "description": "Register event for SMS notifications"
+          },
+          "response": []
+        },
+        {
+          "name": "Register - Push Notification Sent Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"notification.push.sent\",\n  \"exchange\": \"notification.events\",\n  \"routingKey\": \"notification.push.sent\",\n  \"fanoutEnabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{notificationProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{notificationProjectId}}", "events"]
+            },
+            "description": "Register event for push notifications"
+          },
+          "response": []
+        }
+      ],
+      "description": "Multi-channel notification events"
+    },
+    {
+      "name": "Analytics Events",
+      "item": [
+        {
+          "name": "Register - User Activity Event",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('analyticsEventId', response.id);",
+                  "    console.log('✅ User Activity Event ID:', response.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"analytics.user.activity\",\n  \"exchange\": \"analytics.events\",\n  \"routingKey\": \"analytics.user.activity\",\n  \"fanoutEnabled\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{analyticsProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{analyticsProjectId}}", "events"]
+            },
+            "description": "Register event for user activity tracking"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Schema - User Activity v1.0.0",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"1.0.0\",\n  \"schema\": {\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"title\": \"UserActivity\",\n    \"description\": \"Event emitted when user performs an activity\",\n    \"properties\": {\n      \"activityId\": {\n        \"type\": \"string\",\n        \"description\": \"Unique activity identifier\"\n      },\n      \"userId\": {\n        \"type\": \"string\",\n        \"description\": \"User identifier\"\n      },\n      \"sessionId\": {\n        \"type\": \"string\",\n        \"description\": \"Session identifier\"\n      },\n      \"activityType\": {\n        \"type\": \"string\",\n        \"description\": \"Type of activity\",\n        \"enum\": [\"PAGE_VIEW\", \"CLICK\", \"SEARCH\", \"ADD_TO_CART\", \"CHECKOUT\", \"LOGIN\", \"LOGOUT\", \"DOWNLOAD\"]\n      },\n      \"page\": {\n        \"type\": \"object\",\n        \"description\": \"Page information\",\n        \"properties\": {\n          \"url\": {\"type\": \"string\"},\n          \"title\": {\"type\": \"string\"},\n          \"referrer\": {\"type\": \"string\"}\n        }\n      },\n      \"device\": {\n        \"type\": \"object\",\n        \"description\": \"Device information\",\n        \"properties\": {\n          \"type\": {\"type\": \"string\", \"enum\": [\"DESKTOP\", \"MOBILE\", \"TABLET\"]},\n          \"os\": {\"type\": \"string\"},\n          \"browser\": {\"type\": \"string\"},\n          \"screenResolution\": {\"type\": \"string\"}\n        }\n      },\n      \"location\": {\n        \"type\": \"object\",\n        \"description\": \"User location\",\n        \"properties\": {\n          \"country\": {\"type\": \"string\"},\n          \"city\": {\"type\": \"string\"},\n          \"timezone\": {\"type\": \"string\"},\n          \"ipAddress\": {\"type\": \"string\"}\n        }\n      },\n      \"timestamp\": {\n        \"type\": \"string\",\n        \"format\": \"date-time\"\n      },\n      \"metadata\": {\n        \"type\": \"object\",\n        \"description\": \"Additional custom data\"\n      }\n    },\n    \"required\": [\"activityId\", \"userId\", \"sessionId\", \"activityType\", \"timestamp\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events/{{analyticsEventId}}/versions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events", "{{analyticsEventId}}", "versions"]
+            },
+            "description": "Add schema for user activity event"
+          },
+          "response": []
+        },
+        {
+          "name": "Register - Product Viewed Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"analytics.product.viewed\",\n  \"exchange\": \"analytics.events\",\n  \"routingKey\": \"analytics.product.viewed\",\n  \"fanoutEnabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{analyticsProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{analyticsProjectId}}", "events"]
+            },
+            "description": "Register event for product view tracking"
+          },
+          "response": []
+        },
+        {
+          "name": "Register - Conversion Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"analytics.conversion.completed\",\n  \"exchange\": \"analytics.conversions\",\n  \"routingKey\": \"analytics.conversion.#\",\n  \"fanoutEnabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{analyticsProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{analyticsProjectId}}", "events"]
+            },
+            "description": "Register event for conversion tracking"
+          },
+          "response": []
+        }
+      ],
+      "description": "Analytics and tracking events"
+    },
+    {
+      "name": "SDK Generation",
+      "item": [
+        {
+          "name": "Generate Producer SDK - Inventory",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('producerSdkId', response.id);",
+                  "    console.log('✅ Producer SDK ID:', response.id);",
+                  "    console.log('📦 Maven Coordinates:', response.mavenCoordinates);",
+                  "    console.log('📁 SDK Path:', response.sdkPath);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sdkType\": \"PRODUCER\",\n  \"version\": \"1.0.0\",\n  \"eventNames\": [\"inventory.stock.updated\", \"inventory.low.stock.alert\", \"inventory.product.restocked\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{inventoryProjectId}}/generate-sdk",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{inventoryProjectId}}", "generate-sdk"]
+            },
+            "description": "Generate producer SDK for inventory events"
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Consumer SDK - Shipping",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('consumerSdkId', response.id);",
+                  "    console.log('✅ Consumer SDK ID:', response.id);",
+                  "    console.log('📦 Maven Coordinates:', response.mavenCoordinates);",
+                  "    console.log('📁 SDK Path:', response.sdkPath);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sdkType\": \"CONSUMER\",\n  \"version\": \"1.0.0\",\n  \"eventNames\": [\"shipping.shipment.created\", \"shipping.delivery.status.updated\", \"shipping.package.delivered\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{shippingProjectId}}/generate-sdk",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{shippingProjectId}}", "generate-sdk"]
+            },
+            "description": "Generate consumer SDK for shipping events"
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Producer SDK - Notifications (All Channels)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sdkType\": \"PRODUCER\",\n  \"version\": \"1.0.0\",\n  \"eventNames\": [\"notification.email.sent\", \"notification.sms.sent\", \"notification.push.sent\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{notificationProjectId}}/generate-sdk",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{notificationProjectId}}", "generate-sdk"]
+            },
+            "description": "Generate producer SDK for all notification channels"
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Consumer SDK - Analytics",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sdkType\": \"CONSUMER\",\n  \"version\": \"1.0.0\",\n  \"eventNames\": [\"analytics.user.activity\", \"analytics.product.viewed\", \"analytics.conversion.completed\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{analyticsProjectId}}/generate-sdk",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{analyticsProjectId}}", "generate-sdk"]
+            },
+            "description": "Generate consumer SDK for analytics events"
+          },
+          "response": []
+        }
+      ],
+      "description": "Generate SDKs for different projects"
+    },
+    {
+      "name": "Verification & Testing",
+      "item": [
+        {
+          "name": "List All Projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            },
+            "description": "Verify all projects were created"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inventory Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{inventoryProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{inventoryProjectId}}", "events"]
+            },
+            "description": "Get all inventory events"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Shipping Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{shippingProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{shippingProjectId}}", "events"]
+            },
+            "description": "Get all shipping events"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Notification Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{notificationProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{notificationProjectId}}", "events"]
+            },
+            "description": "Get all notification events"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Analytics Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{analyticsProjectId}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{analyticsProjectId}}", "events"]
+            },
+            "description": "Get all analytics events"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inventory SDKs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{inventoryProjectId}}/sdks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{inventoryProjectId}}", "sdks"]
+            },
+            "description": "Get all generated SDKs for inventory project"
+          },
+          "response": []
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "health"]
+            },
+            "description": "Check service health"
+          },
+          "response": []
+        }
+      ],
+      "description": "Verification endpoints to check the setup"
+    }
+  ]
+}
+

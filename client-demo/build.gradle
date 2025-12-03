@@ -25,37 +25,26 @@ repositories {
 dependencies {
     // Spring Boot starters
     implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'org.springframework.boot:spring-boot-starter-amqp'
     
-    // Generated SDKs from Maven Local
-    // After generating SDKs via Event Registry Service API, update these coordinates:
+    // Generated SDKs from Maven Local (includes all RabbitMQ dependencies and auto-configuration)
+    // After generating SDKs via Event Registry Service API:
     // 1. Generate SDK using POST /api/projects/{projectId}/generate-sdk
-    // 2. Note the mavenCoordinates from the response (e.g., "com.eventregistry.sdk:ecommerce-platform-producer-sdk:1.0.0")
-    // 3. Uncomment and update the line below with your actual Maven coordinates
+    // 2. Run 'gradle publishToMavenLocal' in the generated SDK directory
+    // 3. Add the dependency with Maven coordinates from API response
     // 4. Run: ./gradlew clean build --refresh-dependencies
-    //
-    // Example for Producer SDK:
-    //implementation 'com.eventregistry.sdk:ecommerce-platform-producer-sdk:1.0.0'
+    
+    // Producer SDK - includes RabbitMQ client and Spring Boot auto-configuration
     implementation 'com.example.ecommerce:ecommerce-platform-producer-sdk:1.0.0'
     
-    //
-    // Example for Consumer SDK:
-    //implementation 'com.eventregistry.sdk:ecommerce-platform-consumer-sdk:1.0.0'
+    // Consumer SDK - includes RabbitMQ client and Spring Boot auto-configuration
     implementation 'com.example.ecommerce:ecommerce-platform-consumer-sdk:1.0.0'
-    //
-    // Note: Make sure to run 'gradle publishToMavenLocal' in the generated SDK directory first!
     
     // Lombok
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
     
-    // Utilities
-    implementation 'com.fasterxml.jackson.core:jackson-databind'
-    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
-    
     // Testing
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'org.springframework.amqp:spring-rabbit-test'
 }
 
 tasks.named('test') {

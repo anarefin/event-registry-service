@@ -1,0 +1,2 @@
+${packageName}.config.RabbitMQConsumerAutoConfiguration
+

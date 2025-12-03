@@ -1,31 +1,35 @@
 spring:
   application:
     name: client-demo
-  rabbitmq:
-    host: localhost
-    port: 5672
-    username: guest
-    password: guest
-    virtual-host: /
 
 server:
   port: 8081
 
-# SDK Configuration
+# SDK Configuration (ALL OPTIONAL)
+# =================================
+# The SDK now provides sensible defaults for all configuration.
+# You only need to configure these if you want to override the defaults.
+#
+# Default values:
+# - RabbitMQ: localhost:5672, guest/guest, virtualHost=/
+# - Exchange and routing-key: Set from Event Registry at SDK generation time
+#
+# Uncomment and modify only if you need to override defaults:
+
 sdk:
   rabbitmq:
-    host: ${spring.rabbitmq.host}
-    port: ${spring.rabbitmq.port}
-    username: ${spring.rabbitmq.username}
-    password: ${spring.rabbitmq.password}
-    virtual-host: ${spring.rabbitmq.virtual-host}
+    host: localhost        # Optional - defaults to localhost
+    port: 5672            # Optional - defaults to 5672
+    username: guest       # Optional - defaults to guest
+    password: guest       # Optional - defaults to guest
+    virtual-host: /       # Optional - defaults to /
   producer:
-    exchange: events.exchange
-    routing-key: order.created
+    exchange: events.exchange     # Optional - has default from SDK generation
+    routing-key: order.created    # Optional - has default from SDK generation
   consumer:
-    exchange: events.exchange
-    queue-name: client-demo.queue
-    routing-key: order.created
+    exchange: events.exchange     # Optional - has default from SDK generation
+    queue-name: client-demo.queue # Optional - has default from SDK generation
+    routing-key: order.created    # Optional - has default from SDK generation
 
 logging:
   level:
